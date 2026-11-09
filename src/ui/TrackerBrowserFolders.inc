@@ -64,6 +64,17 @@
     }
     bool handleBrowser(Button b,bool repeating) {
         if(mode!=Mode::Browser)return false;
+        const bool audioBrowser=browserFolderPicker<0&&fileAction==FileAction::ImportAudio;
+        if(audioBrowser&&b==Button::Start&&!repeating){
+            if(playback->previewPlaying())playback->stopPreview();
+            else if(!entries.empty()&&!entries.at(browserIndex).directory){
+                const auto decoded=io::loadAudio(entries.at(browserIndex).path);
+                playback->previewSample(io::convertAudio(decoded,io::StereoMode::Blend,16));
+            }
+            return true;
+        }
+        if(audioBrowser&&(int(b)<4||b==Button::A||b==Button::B)&&playback->previewPlaying())
+            playback->stopPreview();
         if(b==Button::Select){selectUsed=true;selectPending=false;return true;}
         if(b==Button::B){
             // Consume the release as well: it must not copy a selection or

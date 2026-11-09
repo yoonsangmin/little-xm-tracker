@@ -978,6 +978,8 @@ struct TrackerApp::Impl {
             return;
         }
         if(channelChordDown(b,repeating))return;
+        if(mode==Mode::Browser&&browserFolderPicker<0&&fileAction==FileAction::ImportAudio&&b==Button::Start)
+            if(handleBrowser(b,repeating))return;
         if(b==Button::Start&&!repeating){
             const auto state=playback->status();
             if(state.playing){
@@ -1398,6 +1400,7 @@ struct TrackerApp::Impl {
         }
         drawDialogFooter({40,48,944,666},browserFolderPicker>=0?"LEFT/RIGHT PAGE / A OPEN / START USE FOLDER / B CANCEL":
             saving()?"LEFT/RIGHT PAGE / A OPEN / START SAVE / B CANCEL":
+            fileAction==FileAction::ImportAudio?"LEFT/RIGHT PAGE / A OPEN / START LISTEN/STOP / B CANCEL":
             "LEFT/RIGHT PAGE / A OPEN / B CANCEL",number(int(entries.size()))+" ENTRIES");
     }
     void drawName() {

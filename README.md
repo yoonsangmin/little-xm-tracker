@@ -1,6 +1,8 @@
 <p><img src="docs/images/logo.svg" alt="Little XM Tracker" width="520"></p>
 
-# Little XM Tracker 1.0.0
+# Little XM Tracker 1.1.0
+
+In the sample file browser, highlight an audio file and press Start to preview it. Press Start again to stop, or A to open the import options.
 
 An open-source XM tracker for composing with a gamepad on TrimUI Brick / KNULLI.
 Inspired by the controls of LSDj, M8 and ChooChooTracker, it uses FastTracker II's `.xm` format as its working file.

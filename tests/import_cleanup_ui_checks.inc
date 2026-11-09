@@ -36,6 +36,15 @@
                 const int target=int(std::distance(entries.begin(),entry));
                 while(browserIndex<target)tap(Button::Down);
                 while(browserIndex>target)tap(Button::Up);
+                if(path==stereoPath){
+                    const auto beforePreview=io::encodeXm(doc);
+                    tap(Button::Start);
+                    require(mode==Mode::Browser&&playback->previewPlaying()&&!pendingAudio&&
+                            io::encodeXm(doc)==beforePreview,"Start previews the selected file without importing it");
+                    tap(Button::Start);
+                    require(!playback->previewPlaying(),"a second Start stops the file preview");
+                    tap(Button::Start);
+                }
                 tap(Button::A);
                 require(mode==Mode::ImportOptions&&pendingAudio.has_value(),"selecting audio stages options before changing the sample");
             };

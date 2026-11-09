@@ -1,4 +1,4 @@
-Little XM Tracker 1.0.0 - TrimUI Brick / KNULLI
+Little XM Tracker 1.1.0 - TrimUI Brick / KNULLI
 ================================
 
 Installation
